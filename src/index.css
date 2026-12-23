@@ -1,0 +1,77 @@
+@import '@fontsource-variable/noto-sans-kr';
+@import 'tailwindcss';
+
+/*
+ * Figma "Style"의 디자인 토큰.
+ * 기본 색상과 글자 크기를 초기화해 디자인 시스템에 있는 값만 쓸 수 있게 한다.
+ */
+@theme {
+  --font-sans: 'Noto Sans KR Variable', 'Noto Sans KR', sans-serif;
+
+  /* Palette */
+  --color-*: initial;
+  --color-primary: #4880ee;
+  --color-red: #e84118;
+  --color-gray: #dadada;
+  --color-light-gray: #f2f4f6;
+  --color-white: #ffffff;
+  --color-black: #222222;
+
+  /* Text */
+  --color-text-primary: #353c49;
+  --color-text-secondary: #6d7582;
+  --color-text-subtitle: #8d94a0;
+
+  /* Typography */
+  --text-*: initial;
+  --text-title1: 1.5rem;
+  --text-title1--line-height: 1.5;
+  --text-title1--font-weight: 700;
+  --text-title2: 1.375rem;
+  --text-title2--line-height: 1.5;
+  --text-title2--font-weight: 700;
+  --text-title3: 1.125rem;
+  --text-title3--line-height: 1.5;
+  --text-title3--font-weight: 700;
+  --text-body1: 1.25rem;
+  --text-body1--line-height: 1.5;
+  --text-body1--font-weight: 500;
+  --text-body2: 0.875rem;
+  --text-body2--line-height: 1.5;
+  --text-body2--font-weight: 500;
+  --text-body2-bold: 0.875rem;
+  --text-body2-bold--line-height: 1.5;
+  --text-body2-bold--font-weight: 700;
+  --text-caption: 1rem;
+  --text-caption--line-height: 1.5;
+  --text-caption--font-weight: 500;
+  --text-small: 0.625rem;
+  --text-small--line-height: 1.5;
+  --text-small--font-weight: 500;
+}
+
+/* 찜을 해제한 책(BookListItem의 data-unliked) 안에서 흐려질 부분에 붙인다. */
+@utility book-fade {
+  @apply transition-opacity group-data-unliked/book:opacity-40;
+}
+
+@layer base {
+  /* 스크롤바가 생기거나 사라질 때 화면이 좌우로 흔들리지 않게 한다. */
+  html {
+    scrollbar-gutter: stable;
+  }
+
+  /* 시안이 데스크톱 기준이므로, 본문 너비(960px + 좌우 여백)보다 좁은 창에서는 가로로 스크롤한다. */
+  body {
+    @apply min-w-252 bg-white text-text-primary;
+  }
+
+  /* 키보드로 이동할 때 지금 위치를 보여준다. 마우스로 누른 버튼에는 나타나지 않는다. */
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-primary;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+}
